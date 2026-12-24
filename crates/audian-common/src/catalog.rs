@@ -5,6 +5,9 @@
 //! models; others estimated from model size and KV-cache shape). Engines exit after use by
 //! default, so this is only held during a dictation.
 //! Speeds are for a typical 6–15 s dictation on that CPU with 8 threads.
+//!
+//! Download URLs name a fixed Hugging Face commit, never `main`: a repository can replace its
+//! files at any time, and the pinned size and SHA-256 would then reject every new download.
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum ModelKind {
@@ -54,31 +57,31 @@ pub struct ModelInfo {
 const PARAKEET_PARTS: &[ModelPart] = &[
     ModelPart {
         file: "encoder-model.int8.onnx",
-        url: "https://huggingface.co/istupakov/parakeet-tdt-0.6b-v3-onnx/resolve/main/encoder-model.int8.onnx",
+        url: "https://huggingface.co/istupakov/parakeet-tdt-0.6b-v3-onnx/resolve/58ad42ca7cd6be27495249391ac7ad53db30d16e/encoder-model.int8.onnx",
         size: 652_183_999,
         sha256: "6139d2fa7e1b086097b277c7149725edbab89cc7c7ae64b23c741be4055aff09",
     },
     ModelPart {
         file: "decoder_joint-model.int8.onnx",
-        url: "https://huggingface.co/istupakov/parakeet-tdt-0.6b-v3-onnx/resolve/main/decoder_joint-model.int8.onnx",
+        url: "https://huggingface.co/istupakov/parakeet-tdt-0.6b-v3-onnx/resolve/58ad42ca7cd6be27495249391ac7ad53db30d16e/decoder_joint-model.int8.onnx",
         size: 18_202_004,
         sha256: "eea7483ee3d1a30375daedc8ed83e3960c91b098812127a0d99d1c8977667a70",
     },
     ModelPart {
         file: "nemo128.onnx",
-        url: "https://huggingface.co/istupakov/parakeet-tdt-0.6b-v3-onnx/resolve/main/nemo128.onnx",
+        url: "https://huggingface.co/istupakov/parakeet-tdt-0.6b-v3-onnx/resolve/58ad42ca7cd6be27495249391ac7ad53db30d16e/nemo128.onnx",
         size: 139_764,
         sha256: "a9fde1486ebfcc08f328d75ad4610c67835fea58c73ba57e3209a6f6cf019e9f",
     },
     ModelPart {
         file: "vocab.txt",
-        url: "https://huggingface.co/istupakov/parakeet-tdt-0.6b-v3-onnx/resolve/main/vocab.txt",
+        url: "https://huggingface.co/istupakov/parakeet-tdt-0.6b-v3-onnx/resolve/58ad42ca7cd6be27495249391ac7ad53db30d16e/vocab.txt",
         size: 93_939,
         sha256: "d58544679ea4bc6ac563d1f545eb7d474bd6cfa467f0a6e2c1dc1c7d37e3c35d",
     },
     ModelPart {
         file: "config.json",
-        url: "https://huggingface.co/istupakov/parakeet-tdt-0.6b-v3-onnx/resolve/main/config.json",
+        url: "https://huggingface.co/istupakov/parakeet-tdt-0.6b-v3-onnx/resolve/58ad42ca7cd6be27495249391ac7ad53db30d16e/config.json",
         size: 97,
         sha256: "666903c76b9798caf2c210afd4f6cd60b08a8dbf9800ec8d7a3bc0d2148ac466",
     },
@@ -104,7 +107,7 @@ pub const MODELS: &[ModelInfo] = &[
         engine: Engine::Whisper,
         name: "Whisper Small (Q8)",
         file: "ggml-small-q8_0.bin",
-        url: "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-small-q8_0.bin",
+        url: "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-small-q8_0.bin",
         size: 264_464_607,
         sha256: "49c8fb02b65e6049d5fa6c04f81f53b867b5ec9540406812c643f177317f779f",
         parts: &[],
@@ -118,7 +121,7 @@ pub const MODELS: &[ModelInfo] = &[
         engine: Engine::Whisper,
         name: "Whisper Large v3 Turbo (Q5)",
         file: "ggml-large-v3-turbo-q5_0.bin",
-        url: "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-large-v3-turbo-q5_0.bin",
+        url: "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-large-v3-turbo-q5_0.bin",
         size: 574_041_195,
         sha256: "394221709cd5ad1f40c46e6031ca61bce88931e6e088c188294c6d5a55ffa7e2",
         parts: &[],
@@ -132,7 +135,7 @@ pub const MODELS: &[ModelInfo] = &[
         engine: Engine::Whisper,
         name: "Whisper Small English (Q8)",
         file: "ggml-small.en-q8_0.bin",
-        url: "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-small.en-q8_0.bin",
+        url: "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-small.en-q8_0.bin",
         size: 264_477_561,
         sha256: "67a179f608ea6114bd3fdb9060e762b588a3fb3bd00c4387971be4d177958067",
         parts: &[],
@@ -146,7 +149,7 @@ pub const MODELS: &[ModelInfo] = &[
         engine: Engine::Whisper,
         name: "Whisper Base",
         file: "ggml-base.bin",
-        url: "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-base.bin",
+        url: "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-base.bin",
         size: 147_951_465,
         sha256: "60ed5bc3dd14eea856493d334349b405782ddcaf0028d4b5df4088345fba2efe",
         parts: &[],
@@ -160,7 +163,7 @@ pub const MODELS: &[ModelInfo] = &[
         engine: Engine::Llama,
         name: "Qwen 3.5 2B (Q4)",
         file: "Qwen3.5-2B-Q4_K_M.gguf",
-        url: "https://huggingface.co/unsloth/Qwen3.5-2B-GGUF/resolve/main/Qwen3.5-2B-Q4_K_M.gguf",
+        url: "https://huggingface.co/unsloth/Qwen3.5-2B-GGUF/resolve/f6d5376be1edb4d416d56da11e5397a961aca8ae/Qwen3.5-2B-Q4_K_M.gguf",
         size: 1_280_835_840,
         sha256: "aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223",
         parts: &[],
@@ -174,7 +177,7 @@ pub const MODELS: &[ModelInfo] = &[
         engine: Engine::Llama,
         name: "Qwen 3.5 0.8B (Q4)",
         file: "Qwen3.5-0.8B-Q4_K_M.gguf",
-        url: "https://huggingface.co/unsloth/Qwen3.5-0.8B-GGUF/resolve/main/Qwen3.5-0.8B-Q4_K_M.gguf",
+        url: "https://huggingface.co/unsloth/Qwen3.5-0.8B-GGUF/resolve/6ab461498e2023f6e3c1baea90a8f0fe38ab64d0/Qwen3.5-0.8B-Q4_K_M.gguf",
         size: 532_517_120,
         sha256: "bd258782e35f7f458f8aced1adc053e6e92e89bc735ba3be89d38a06121dc517",
         parts: &[],
@@ -188,7 +191,7 @@ pub const MODELS: &[ModelInfo] = &[
         engine: Engine::Llama,
         name: "Qwen 3.5 4B (Q4)",
         file: "Qwen3.5-4B-Q4_K_M.gguf",
-        url: "https://huggingface.co/unsloth/Qwen3.5-4B-GGUF/resolve/main/Qwen3.5-4B-Q4_K_M.gguf",
+        url: "https://huggingface.co/unsloth/Qwen3.5-4B-GGUF/resolve/e87f176479d0855a907a41277aca2f8ee7a09523/Qwen3.5-4B-Q4_K_M.gguf",
         size: 2_740_937_888,
         sha256: "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4",
         parts: &[],
@@ -202,7 +205,7 @@ pub const MODELS: &[ModelInfo] = &[
         engine: Engine::Llama,
         name: "Llama 3.2 3B Instruct (Q4)",
         file: "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
-        url: "https://huggingface.co/bartowski/Llama-3.2-3B-Instruct-GGUF/resolve/main/Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+        url: "https://huggingface.co/bartowski/Llama-3.2-3B-Instruct-GGUF/resolve/5ab33fa94d1d04e903623ae72c95d1696f09f9e8/Llama-3.2-3B-Instruct-Q4_K_M.gguf",
         size: 2_019_377_696,
         sha256: "6c1a2b41161032677be168d354123594c0e6e67d2b9227c84f296ad037c728ff",
         parts: &[],
@@ -237,5 +240,33 @@ pub fn format_size(bytes: u64) -> String {
         format!("{:.1} GB", bytes as f64 / 1e9)
     } else {
         format!("{:.0} MB", bytes as f64 / 1e6)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// The commit in a `https://huggingface.co/<owner>/<repo>/resolve/<commit>/<file>` URL.
+    fn revision(url: &str) -> &str {
+        url.split_once("/resolve/").and_then(|(_, rest)| rest.split_once('/')).map_or("", |(rev, _)| rev)
+    }
+
+    #[test]
+    fn downloads_are_pinned_to_a_commit() {
+        for model in MODELS {
+            let single = model.parts.is_empty().then_some(model.url);
+            for url in single.into_iter().chain(model.parts.iter().map(|p| p.url)) {
+                let rev = revision(url);
+                assert!(rev.len() == 40 && rev.bytes().all(|b| b.is_ascii_hexdigit()), "not pinned: {url}");
+            }
+        }
+    }
+
+    #[test]
+    fn multi_file_sizes_add_up() {
+        for model in MODELS.iter().filter(|m| !m.parts.is_empty()) {
+            assert_eq!(model.size, model.parts.iter().map(|p| p.size).sum::<u64>(), "{}", model.name);
+        }
     }
 }
